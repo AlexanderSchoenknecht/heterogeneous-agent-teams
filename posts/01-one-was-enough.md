@@ -21,9 +21,8 @@ Before we compared teams, we spent months fixing what surrounds the model. The b
 | Calculator can open files | Qwen4 | 0 of 24 logs right, 697 s | 24 of 24, 136 s |
 | Harness clean-up | Bonsai 27B | 15 of 20, 200 s | 20 of 20, 150 s |
 | Harness tuned to the model family | Flash-Next | 51 of 64, 112 s | 54 of 64, 97 s |
-| Chat history kept in a reusable order | Qwen4 | 42,000–55,000 new tokens read per turn | 120–650 on follow-up turns |
 
-The Flash-Next gain is small enough to be chance. In the last row, "before" comes from real chats and "after" from a test set.
+The Flash-Next gain is small enough to be chance.
 
 This matters for teams: the better one model already is, the less a second one can add.
 
@@ -48,12 +47,9 @@ A team also holds two or three models in memory for one answer. We have not meas
 
 Team jobs now finish in a median of 511 s, against 909 s two weeks earlier, with about the same number of pieces per job (5.3 and 5.4). That compares 15 recent jobs with 39 earlier ones. They were real jobs with different questions, so it shows a direction, not a controlled result.
 
-Two repeated tasks point the same way:
+One repeated task points the same way: a small CAD edit took 1,375 s at first, then 267 to 476 s over five runs, all correct. A repeated web comparison showed no clear trend.
 
-- **One small CAD edit:** 1,375 s at first, then 267 to 476 s over five runs, all correct.
-- **One three-part web comparison:** 233 s at first, then 87 to 204 s over three runs.
-
-Most of the gain came from removing waste: models waiting for each other, two models picking up the same piece, and long prompts being read again every round.
+The changes in between mostly removed waste, such as models waiting for each other or two models picking up the same piece. We did not measure how much each change contributed.
 
 ## Where a team should earn its place
 
