@@ -1,0 +1,18 @@
+# Heterogeneous agent teams
+
+How do you choose a model for a seat in a team? I run mixed teams of local AI models on home hardware and test when a team beats one good model, and when it only costs time.
+
+## Posts
+
+1. [I hired a team of local models. Most days, one was enough.](posts/01-one-was-enough.md)
+
+## Data
+
+The scores behind the posts are in [`data`](data).
+
+## How I report
+
+- Measured results come with their data. Interpretation and open questions are labelled.
+- Mistakes stay in. Corrections are added with a date.
+
+Found an error or tried it yourself? Please open an issue.

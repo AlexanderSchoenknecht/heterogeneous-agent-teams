@@ -1,0 +1,35 @@
+test,setup,run,questions,correct,mean_seconds,note
+everyday tasks,Qwen4 alone,1,18,16,70,
+everyday tasks,Qwen4 alone,2,18,17,96,
+everyday tasks,Qwen4 alone,3,18,15,69,
+everyday tasks,Flash-Next alone,1,18,17,122,
+everyday tasks,Flash-Next alone,2,18,15,86,
+everyday tasks,Flash-Next alone,3,18,17,142,
+everyday tasks,Team (two answers and a judge),1,18,18,144,
+everyday tasks,Team (two answers and a judge),2,18,17,140,
+FRAMES sample,Qwen4 alone,1,25,20,176,
+FRAMES sample,Qwen4 alone,2,25,20,138,
+FRAMES sample,Flash-Next alone,1,25,21,271,6 time-outs caused by another job on the card were run again; 4 of them passed. Seconds are from the first pass
+FRAMES sample,Flash-Next alone,2,25,19,231,
+FRAMES sample,Team (two answers and a judge),1,25,22,207,
+FRAMES sample,Team (two answers and a judge),2,25,22,231,
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,1,20,14,385,1 answer was graded later because the grader was offline
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,2,20,12,388,
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,3,20,15,342,
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Inkling alone,1,20,11,522,
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Inkling alone,2,20,8,604,
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)","Pair (Qwen4 leads and judges, Inkling answers too)",1,20,15,540,
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)","Pair (Qwen4 leads and judges, Inkling answers too)",2,20,16,591,
+list task logs,Qwen4 alone,1,1,1,136,
+list task logs,"Split team, Qwen4 leads",1,1,1,596,
+list task logs,"Split team, Flash-Next leads",1,1,1,518,"ran while another job used the card, time too high"
+list task orders,Qwen4 alone,1,1,1,222,
+list task orders,"Split team, Qwen4 leads",1,1,1,291,
+list task orders,"Split team, Flash-Next leads",1,1,1,895,"ran while another job used the card, time too high"
+list task parts,Qwen4 alone,1,1,1,78,
+list task parts,"Split team, Qwen4 leads",1,1,1,362,
+list task parts,"Split team, Flash-Next leads",1,1,1,409,"ran while another job used the card, time too high"
+list task towns,Qwen4 alone,1,1,1,279,
+list task towns,"Split team, Qwen4 leads",1,1,1,459,
+list task towns,"Split team, Flash-Next leads",1,1,1,644,"ran while another job used the card, time too high"
+list task logs,Qwen4 alone,before,1,0,697,the calculator could not open files yet
