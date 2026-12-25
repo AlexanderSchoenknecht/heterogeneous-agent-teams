@@ -35,7 +35,7 @@ Team scores were equal or slightly higher. No lead was large enough to rule out 
 | 18 mixed everyday tasks, repeated | 48 of 54 (89 %) | 35 of 36 (97 %) | 78 s → 142 s |
 | 25 multi-step Wikipedia questions (FRAMES), 2 runs | 20 and 20 | 22 and 22 | 157 s → 219 s |
 | 20 hard search questions, 3 runs alone, 2 as a pair | 13.7 on average | 15.5 on average | 372 s → 566 s |
-| 4 long list tasks | full marks | full marks | 1.3 to 4.8 times as long |
+| 4 long list tasks | full marks | full marks | 1.3 to 4.6 times as long |
 
 On the everyday tasks, Flash-Next alone scored 49 of 54 (91 %) at 117 s.
 
@@ -79,3 +79,7 @@ Three things could change that on longer jobs:
 Published research points the same way. One [study of agent teams](https://arxiv.org/abs/2512.08296) found results from 81 % better to 70 % worse than a single agent, depending on whether the task could be split.
 
 The scores per run are in the [results file](../data/team-tests-2026-12.csv).
+
+## Corrections
+
+- **2026-12-25:** the time range for the four long list tasks is 1.3 to 4.6 times as long, not 1.3 to 4.8. The first version compared one task with the wrong model's time.

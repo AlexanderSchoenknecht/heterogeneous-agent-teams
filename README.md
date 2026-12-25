@@ -16,3 +16,7 @@ The scores behind the posts are in [`data`](data).
 - Mistakes stay in. Corrections are added with a date.
 
 Found an error or tried it yourself? Please open an issue.
+
+## Licence
+
+Posts and data: [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE). Use and adapt them as you like, with credit to Alexander Schoenknecht and a link to this repo.
