@@ -41,7 +41,7 @@ On the everyday tasks, Flash-Next alone scored 49 of 54 (91 %) at 117 s.
 
 A team also holds two or three models in memory for one answer. We have not measured the electricity yet.
 
-**The weak spot is the judge.** When two answers disagreed, an independent third model delivered the right one 7 times out of 9. When a model judged its own disagreement, it was right 0 times out of 3.
+**The weak spot is the judge.** Two answers rarely disagreed, but when they did, the judge often failed to pick the right one. Those cases are too few for a reliable rate.
 
 ## The team did get faster
 
