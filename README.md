@@ -4,7 +4,15 @@ How do you choose a model for a seat in a team? I run mixed teams of local AI mo
 
 ## Posts
 
-1. [I hired a team of local models. Most days, one was enough.](posts/01-one-was-enough.md)
+### Teams
+
+- [I hired a team of local models. Most days, one was enough.](posts/01-one-was-enough.md)
+
+### Model behaviour
+
+What is a model like before a harness steers it?
+
+- [What I test next, written down before the results](posts/02-what-i-test-next.md) (plan, 26 December 2026)
 
 ## Data
 
