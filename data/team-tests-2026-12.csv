@@ -1,18 +1,18 @@
 test,setup,run,questions,correct,mean_seconds,note
 everyday tasks,Qwen4 alone,1,18,16,70,
-everyday tasks,Qwen4 alone,2,18,17,96,
-everyday tasks,Qwen4 alone,3,18,15,69,
+everyday tasks,Qwen4 alone,2,18,18,96,corrected 2026-12-27: was 17
+everyday tasks,Qwen4 alone,3,18,16,69,corrected 2026-12-27: was 15
 everyday tasks,Flash-Next alone,1,18,17,122,
 everyday tasks,Flash-Next alone,2,18,15,86,
 everyday tasks,Flash-Next alone,3,18,17,142,
 everyday tasks,Team (two answers and a judge),1,18,18,144,
 everyday tasks,Team (two answers and a judge),2,18,17,140,
-FRAMES sample,Qwen4 alone,1,25,20,176,
-FRAMES sample,Qwen4 alone,2,25,20,138,
-FRAMES sample,Flash-Next alone,1,25,21,271,6 time-outs caused by another job on the card were run again; 4 of them passed. Seconds are from the first pass
-FRAMES sample,Flash-Next alone,2,25,19,231,
+FRAMES sample,Qwen4 alone,1,25,21,176,corrected 2026-12-27: was 20
+FRAMES sample,Qwen4 alone,2,25,21,138,corrected 2026-12-27: was 20
+FRAMES sample,Flash-Next alone,1,25,22,271,corrected 2026-12-27: was 21. 6 time-outs caused by another job on the card were run again; 4 of them passed. Seconds are from the first pass
+FRAMES sample,Flash-Next alone,2,25,20,231,corrected 2026-12-27: was 19
 FRAMES sample,Team (two answers and a judge),1,25,22,207,
-FRAMES sample,Team (two answers and a judge),2,25,22,231,
+FRAMES sample,Team (two answers and a judge),2,25,23,231,corrected 2026-12-27: was 22
 "hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,1,20,14,385,1 answer was graded later because the grader was offline
 "hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,2,20,12,388,
 "hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,3,20,15,342,

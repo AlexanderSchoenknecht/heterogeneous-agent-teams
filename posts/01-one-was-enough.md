@@ -32,8 +32,8 @@ Team scores were equal or slightly higher. No lead was large enough to rule out 
 
 | Test | Qwen4 alone | Team | Time per task, alone → team |
 |---|---|---|---|
-| 18 mixed everyday tasks, repeated | 48 of 54 (89 %) | 35 of 36 (97 %) | 78 s → 142 s |
-| 25 multi-step Wikipedia questions (FRAMES), 2 runs | 20 and 20 | 22 and 22 | 157 s → 219 s |
+| 18 mixed everyday tasks, repeated | 50 of 54 (93 %) | 35 of 36 (97 %) | 78 s → 142 s |
+| 25 multi-step Wikipedia questions (FRAMES), 2 runs | 21 and 21 | 22 and 23 | 157 s → 219 s |
 | 20 hard search questions, 3 runs alone, 2 as a pair | 13.7 on average | 15.5 on average | 372 s → 566 s |
 | 4 long list tasks | full marks | full marks | 1.3 to 4.6 times as long |
 
@@ -64,6 +64,7 @@ Three things could change that on longer jobs:
 ## What we got wrong
 
 - **Our grading had bugs.** Two of five graders for the list tasks marked correct answers wrong because of a footnote. We had already explained the "errors" and had to withdraw that.
+- **Correction, 27 December 2026.** We checked our grading again. A small model had marked "gold" wrong where the solution said "yellow", and one number check read the working instead of the final line. Qwen4 alone goes from 48 to 50 of 54 on the everyday tasks and from 20 and 20 to 21 and 21 on FRAMES. The team goes from 22 and 22 to 22 and 23. Its lead gets smaller and the conclusion stays the same.
 - **A tool never worked.** Models called the code runner 168 times during tests and got nothing back. We had been comparing teams with a broken tool.
 - **Our "team" was often one model.** In one full test, 11 of 19 plans had a single task.
 - **Other jobs got in the way.** Scheduled work on the same card caused time-outs that looked like model failures.
