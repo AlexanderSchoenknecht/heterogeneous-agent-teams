@@ -18,6 +18,10 @@ What is a model like before a harness steers it?
 
 Which job would I give a single model? Those reports have their own repo: [Local LLM seat checks](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks).
 
+## Hardware
+
+The four-card machine that runs two of the three main seats, with costs and speeds per model: [48 GB of VRAM on an old X99 board](https://github.com/AlexanderSchoenknecht/x99-multi-gpu-build).
+
 ## Data
 
 The scores behind the posts are in [`data`](data).
