@@ -8,17 +8,15 @@ How do you choose a model for a seat in a team? I run mixed teams of local AI mo
 
 - [I hired a team of local models. Most days, one was enough.](posts/01-one-was-enough.md)
 
-### Seat checks
-
-Which job in a team would I give this model?
-
-- [Muse Glimmer 1.5 30B: FRAMES benchmark and agent tasks on a local LLM](posts/03-muse-glimmer-30b-seat-check-frames.md)
-
 ### Model behaviour
 
 What is a model like before a harness steers it?
 
 - [What I test next, written down before the results](posts/02-what-i-test-next.md) (plan, 26 December 2026)
+
+## Model tests
+
+Which job would I give a single model? Those reports have their own repo: [Local LLM seat checks](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks).
 
 ## Data
 
