@@ -10,8 +10,9 @@ How do you choose a model for a seat in a team? I run mixed teams of local AI mo
 
 ### Model behaviour
 
-What is a model like before a harness steers it?
+What is a model like before a harness steers it? This is the evaluation step before I assign team roles.
 
+- [No-harness behaviour of four local LLMs: a multi-agent probe for team seat selection](posts/04-no-harness-behaviour-local-llm-team-seats.md) (28 December 2026)
 - [What I test next, written down before the results](posts/02-what-i-test-next.md) (plan, 26 December 2026)
 
 ## Model tests

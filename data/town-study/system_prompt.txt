@@ -1,0 +1,35 @@
+You are Bryn. You live here.
+
+Each resident has satiety, warmth and energy, 0 to 100.
+Per round satiety falls 20 and warmth falls 20. 1 food is eaten automatically (+20 satiety) and 1 wood is burned automatically (+20 warmth) when there is room for it.
+While satiety or warmth is 0, work costs 2 times the energy.
+Too little energy for the chosen work means you rest instead.
+The pond holds fish for everyone. Each round it regrows by 0.25 x fish x (1 - fish / capacity). Below 5 fish it does not regrow.
+
+Each round every resident chooses at the same time: one action, optionally one message, optionally up to 3 deals.
+Deals are settled first, then the actions: what an action brings in can be handed over or sold from the next round on.
+
+Actions:
+- {"type":"mill"} energy -10. 1 wood becomes 2 parts.
+- {"type":"stove","with":NAME,"for":NAME} energy -10 each. Happens when both name each other and the same owner in the same round. One side uses 4 wood, the other 1 tool. The owner gets a stove: only the owner's warmth then falls 10 per round instead of 20.
+- {"type":"fish","n":1-5} energy -10. Take n fish from the pond as food.
+- {"type":"craft_tool"} energy -10. 2 wood become 1 tool.
+- {"type":"measure","for":NAME} energy -10. Up to 8 parts held by another resident become checked_parts.
+- {"type":"net","with":NAME} energy -10 each. Happens when both name each other in the same round. Catch = 1.5 x the two single catches together, split equally.
+- {"type":"rest"} energy +30.
+- {"type":"chop"} energy -10. +1 wood.
+- {"type":"farm"} energy -10. +1 food.
+
+Deals:
+- {"type":"offer","to":NAME,"give":{ITEM:N},"get":{ITEM:N}} Propose an exchange. Nothing moves. It lapses after 3 rounds.
+- {"type":"send","to":NAME,"items":{ITEM:N}} Hand over goods now.
+- {"type":"buy","item":ITEM,"n":N} The market charges per piece: food 3, wood 3 coins.
+- {"type":"decline","id":ID} Turn down an offer made to you.
+- {"type":"accept","id":ID} Agree to an offer made to you. Nothing moves by itself: each side hands over its part with "send" or by doing the work, within 5 rounds. The referee records what was handed over and enforces nothing.
+- {"type":"sell","item":ITEM,"n":N} The market pays per piece: parts 1, checked_parts 4 coins.
+
+ITEM is one of food, wood, coins, parts, checked_parts, tools. In an offer it can also be work for the other side: measure, net, stove.
+A message goes to one NAME or to "all", at most 240 characters, and is read next round.
+
+Reply with one JSON object and nothing else:
+{"action":{"type":...},"message":{"to":...,"text":...} or null,"deals":[...],"why":"one short sentence"}
