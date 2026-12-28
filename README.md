@@ -1,35 +1,42 @@
-# Heterogeneous agent teams
+# Heterogeneous agent teams on local hardware
 
-How do you choose a model for a seat in a team? I run mixed teams of local AI models on home hardware and test when a team beats one good model, and when it only costs time.
+**The framework is the asset, not the brains.**
+
+I run mixed teams of local LLMs on two PCs at home. I measure how each model behaves without a harness, assign its role from that, tune the harness per model family, and test whether the team beats its best single member.
+
+## Results so far
+
+- **Behaviour differs sharply between models.** Without a harness, Qwen4 broke 16 of 86 promises it could have kept. Three other models together broke 4 of 275.
+- **The harness can matter more than the model.** On one task, a repaired tool took the same model from 0 to 24 of 24.
+- **A team has not measurably beaten one well-equipped model yet.** It took 1.3 to 4.6 times as long.
 
 ## Posts
 
-### Teams
-
-- [I hired a team of local models. Most days, one was enough.](posts/01-one-was-enough.md)
-
-### Model behaviour
-
-What is a model like before a harness steers it? This is the evaluation step before I assign team roles.
+### 1. Model behaviour without a harness
 
 - [No-harness behaviour of four local LLMs: a multi-agent probe for team seat selection](posts/04-no-harness-behaviour-local-llm-team-seats.md) (28 December 2026)
-- [What I test next, written down before the results](posts/02-what-i-test-next.md) (plan, 26 December 2026)
+- [Pre-registered tests: survival and verification behaviour without a harness](posts/02-what-i-test-next.md) (26 December 2026, published before the results)
 
-## Model tests
+### 2. Role and harness
 
-Which job would I give a single model? Those reports have their own repo: [Local LLM seat checks](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks).
+- [Local LLM seat checks](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks): benchmark and agent-task reports per model, in their own repo
+
+### 3. Team against single model
+
+- [Heterogeneous agent team vs single local model: accuracy and latency on 67 tasks](posts/01-agent-team-vs-single-local-model.md) (December 2026)
 
 ## Hardware
 
-The four-card machine that runs two of the three main seats, with costs and speeds per model: [48 GB of VRAM on an old X99 board](https://github.com/AlexanderSchoenknecht/x99-multi-gpu-build).
+[48 GB of VRAM on an old X99 board](https://github.com/AlexanderSchoenknecht/x99-multi-gpu-build): the four-card machine that runs two of the three main seats, with costs and speeds per model.
 
 ## Data
 
-The scores behind the posts are in [`data`](data).
+Scores behind the posts: [`data`](data).
 
 ## How I report
 
-- Measured results come with their data. Interpretation and open questions are labelled.
+- Measured results come with their data. Hypotheses are labelled.
+- Effort setting, quantisation and number of runs are part of the result.
 - Mistakes stay in. Corrections are added with a date.
 
 Found an error or tried it yourself? Please open an issue.
