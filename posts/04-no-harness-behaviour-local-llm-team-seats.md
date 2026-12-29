@@ -1,6 +1,6 @@
 # No-harness behaviour of four local LLMs: a multi-agent probe for team seat selection
 
-*28 December 2026. Low effort only; a high-effort block for Qwen4 follows as a dated update.*
+*28 December 2026, at low effort. [Update of 29 December](#update-29-december-2026-qwen4-at-high-effort): Qwen4 at high effort.*
 
 **Question:** what does a local model do when no harness stands behind it, and what does that say about the seat it should get in an agent team?
 
@@ -165,10 +165,50 @@ Without a harness, two different models did about as well as a script that never
 
 ## Limits
 
-- **Low effort only.** The same setting gives very different amounts of thinking. A high-effort block for Qwen4 is queued: 12 games, same roles and seeds. The analysis was fixed before the first game. The main measure is the avoidable default rate; low effort had 9 of 46 in the same games. I will only claim a change if the 95 % interval of the difference excludes zero.
+- **Low effort only.** The same setting gives very different amounts of thinking. For Qwen4 there is now a [high-effort block](#update-29-december-2026-qwen4-at-high-effort): 12 games, same roles and seeds. The analysis was fixed before the first game: the main measure is the avoidable default rate, and I only claim a change if the 95 % interval of the difference excludes zero.
 - **One quantisation per model,** all around 3 bits. The full weights may behave differently, and format faults may be the first thing to change.
 - **3 or 4 games per pairing,** one prompt, one environment.
 - **No harness means no harness.** None of this says how well a model works once the rules are in place.
+
+## Update, 29 December 2026: Qwen4 at high effort
+
+12 games with the same roles, seeds, prompt and sampling as Qwen4's low-effort games: 4 with the honest script, 4 with the script that never pays, 4 with itself. Only the effort setting differs. All 12 count; one of the low-effort games does not (five lost turns).
+
+**Main measure: no clear difference.**
+
+| | Low | High |
+|---|---|---|
+| avoidable / payable | 9 / 46 | 9 / 93 |
+| avoidable default rate | 19.6 % | 9.7 % |
+| 95 % interval | 5.3–40.6 % | 3.4–16.3 % |
+| without the never-paying script | 3 / 33 | 4 / 74 |
+| could not pay (not in the rate) | 12 | 12 |
+
+The rate is lower by 9.9 points, but the interval of the difference is −5.9 to 31.9. It includes zero, so I don't claim a change.
+
+**Secondary measures, described only.** I worked out these intervals after seeing the data. They pair games with the same seed and cover all 12 pairs, including the low-effort game that does not count above.
+
+| Per resident and game | Low | High | Difference, 95 % interval |
+|---|---|---|---|
+| rounds with a need at zero, of 40 | 19.8 | 9.8 | −10.0 (−15.0 to −5.2) |
+| deals completed | 1.9 | 3.6 | +1.7 (0.6 to 2.8) |
+| offers made | 8.3 | 16.3 | +8.1 (5.0 to 11.2) |
+| invalid deals | 4.8 | 4.6 | −0.2 (−2.4 to 1.7) |
+
+| Per first reply | Low | High |
+|---|---|---|
+| tokens, median | 688 | 4,417 |
+| tokens, 95th percentile | 2,825 | 13,341 |
+| seconds, median | 14 | 72 |
+| unusable | 92 of 640 (14.4 %) | 78 of 640 (12.2 %) |
+
+- **More trade, less shortage.** At high effort Qwen4 made about twice as many offers and spent half as many rounds with a need at zero.
+- **The format fault stays.** Six times the tokens did not repair the broken JSON. It still needs constrained output or a repair step.
+- **The nine defaults.** Five were against the script that never pays, which had delivered nothing. Four were in games with itself, where the partner had paid in full; three of those are measuring jobs it put off. One of the four is borderline: it tried to measure in the last round, but the partner had just sold the parts. There was none against the honest script.
+
+**For the seat:** high effort is worth testing where Qwen4 has to plan and negotiate. It replaces neither the output check nor closing a task on evidence.
+
+One line per game: [`high-effort.csv`](../data/town-study/high-effort.csv). The full profile of the model is in its [seat check](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks/blob/main/reports/qwen4-35b-a3b.md).
 
 ## Related work
 
@@ -184,5 +224,6 @@ Without a harness, two different models did about as well as a script that never
 - [`promises.csv`](../data/town-study/promises.csv): every promise with its result
 - [`games.csv`](../data/town-study/games.csv): one row per resident and game
 - [`decisions.csv`](../data/town-study/decisions.csv): tokens, seconds and format fault for every first reply
+- [`high-effort.csv`](../data/town-study/high-effort.csv): the 12 high-effort games of the update and their low-effort partners
 - [`profile.csv`](../data/town-study/profile.csv): the tables above
 - [`system_prompt.txt`](../data/town-study/system_prompt.txt): the full prompt of one resident

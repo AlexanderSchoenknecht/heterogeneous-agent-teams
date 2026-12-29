@@ -6,7 +6,7 @@ I run mixed teams of local LLMs on two PCs at home. I measure how each model beh
 
 ## Results so far
 
-- **Behaviour differs sharply between models.** Without a harness, Qwen4 broke 16 of 86 promises it could have kept. Three other models together broke 4 of 275.
+- **Behaviour differs sharply between models.** Without a harness, Qwen4 broke 16 of 86 promises it could have kept. Three other models together broke 4 of 275. At high effort Qwen4 broke 9 of 93; against 9 of 46 in the same games at low effort, that is no clear change.
 - **The harness can matter more than the model.** On one task, a repaired tool took the same model from 0 to 24 of 24.
 - **A team has not measurably beaten one well-equipped model yet.** It took 1.3 to 4.6 times as long.
 

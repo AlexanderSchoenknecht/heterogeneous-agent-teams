@@ -14,3 +14,5 @@
 **decisions.csv**, one row per first reply: tokens, seconds, and the format fault if the reply was unusable.
 **profile.csv**, the behaviour profile per model as printed in the post. `payable` = kept (also in effect) + broken though able; `low` / `high` = 95 % interval, whole games resampled.
 **system_prompt.txt**, the full system prompt of one resident. Names, role yields and the order of the lists change from game to game.
+
+**high-effort.csv**, one row per game: Qwen4 at high effort and the same games at low effort (update of 29 December 2026). `deals completed` counts each deal once, also when Qwen4 plays both residents.
