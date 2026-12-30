@@ -1,6 +1,6 @@
 # Heterogeneous agent team vs single local model: accuracy and latency on 67 tasks
 
-*December 2026. Rewritten on 28 December 2026: new title, structure and intervals. Measurements and corrections are unchanged.*
+*December 2026. Rewritten on 28 December 2026: new title, structure and intervals. Measurements and corrections are unchanged. Updated on 30 December 2026: [Muse Glimmer in place of Inkling](#update-30-december-2026-muse-glimmer-in-place-of-inkling).*
 
 **Question:** does a team of different models beat one model that already has a tuned harness?
 
@@ -57,6 +57,63 @@
 The intervals are Wilson intervals over all answers. They treat repeated runs of the same question as independent, so the true uncertainty is larger.
 
 **Resources are not equal.** A team holds two or three models in memory for one answer. I have not measured the electricity.
+
+## Update, 30 December 2026: Muse Glimmer in place of Inkling
+
+**Question:** does the team gain from a stronger third model, and does it then beat its best member?
+
+**Result:** with Glimmer the pair scored higher on hard search than with Inkling. It did not beat Glimmer alone, and took about 2.3 times as long.
+
+### Setup
+
+[Muse Glimmer 1.5 30B](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks/blob/main/reports/muse-glimmer-1.5-30b.md) took over Inkling's place in the two team modes. Questions, time limits and team procedure are the same as in December. Qwen4 and Glimmer ran at high effort, Flash-Next at medium.
+
+In the pair, both models start at once and the first answer is shown. The second model then gets three times the first one's time, or at least 240 seconds, within the overall limit. Qwen4 compares the two answers and writes the final one.
+
+I set the rule before the runs: the team has an advantage only if both of its runs beat every single-model run.
+
+### Hard search, 20 questions, limit 900 seconds
+
+| Setup | Correct per run | Average seconds per run |
+|---|---|---|
+| **Glimmer alone** | **20, 19** | 111, 148 |
+| Qwen4 + Glimmer | 18, 18 | 291, 311 |
+| Qwen4 + Inkling (December) | 15, 16 | 540, 591 |
+| Qwen4 alone (three runs in December, one now) | 14, 12, 15, 15 | 385, 388, 342, 309 |
+| Inkling alone (December) | 11, 8 | 522, 604 |
+
+- **No team advantage by the rule.** The pair is 7.5 points below Glimmer alone, with an interval of −20 to 0.
+- **Glimmer against Inkling as the partner:** +12.5 points, interval 0 to 27.5. That points to the stronger partner but does not settle it.
+- **The second answer added time, not accuracy.** The first answer was correct in 36 of 40 cases, and so was the final one. Comparing the answers repaired one question in the first run. In the second run it lost the same question, because Qwen4 left out the year that Glimmer had given.
+- **Glimmer answered first in 34 of the 39 questions that got an answer.** In the second run, Qwen4 had no answer of its own in 8 of 20 when its time was up.
+- **Qwen4 helped once clearly:** in the second run it answered a question on which Glimmer ran out of time.
+
+### FRAMES questions
+
+| Setup | Correct per run | Average seconds per run |
+|---|---|---|
+| 25 questions: Qwen4 + Flash-Next, Inkling judges (December) | 22, 23 | 207, 231 |
+| 25 questions: Qwen4 + Flash-Next, **Glimmer judges** | 21, 21 | 229, 206 |
+| 14 questions: Qwen4 + Inkling (December) | 9, 10 | 370, 400 |
+| 14 questions: Qwen4 + **Glimmer** | 11, 11 | 226, 228 |
+
+- **As the judge, Glimmer brought no measurable gain.** It judged at high effort, Inkling at low. The two answers disagreed in only 4 cases over both runs, and Glimmer picked the right one in 2.
+- **As a partner it scored slightly higher,** by one or two questions per run. That can be chance.
+- The 14 questions were chosen for an earlier comparison, and some of them are also among the 25. The two groups are not independent.
+
+### What this means for the roles
+
+- **Hard research goes to Glimmer alone.** A second model costs time there and has almost nothing left to correct.
+- **A team needs tasks on which its best member still fails.** With 39 of 40 correct, Glimmer leaves no room for a team gain on this set. The test can't show whether a team helps on harder work.
+- **Next:** roles by strength, with Qwen4 as the daily lead, Glimmer for research and Flash-Next as the judge, on tasks that single models still fail.
+
+### Limits
+
+- Two runs per team setup on 20 questions. The intervals resample the questions, and I calculated them after seeing the results.
+- The December runs used an earlier state of my tools. As a check I repeated Qwen4 alone: 15 of 20, within its December range.
+- One further run with Glimmer is not counted. The machine that serves the search tools dropped off the network, and 9 of 20 questions got no answer. I repeated the full run.
+- Glimmer is newer than the benchmark. Asked the same 20 questions without tools, it got none fully right. That is no sign of memorised answers, but no proof either.
+- Answers without an exact match were graded by Claude, by the final answer line only.
 
 ## Harness effect with fixed weights
 

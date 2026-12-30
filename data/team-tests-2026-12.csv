@@ -33,3 +33,14 @@ list task towns,Qwen4 alone,1,1,1,279,
 list task towns,"Split team, Qwen4 leads",1,1,1,459,
 list task towns,"Split team, Flash-Next leads",1,1,1,644,"ran while another job used the card, time too high"
 list task logs,Qwen4 alone,before,1,0,697,the calculator could not open files yet
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Glimmer alone,1,20,20,111,added 2026-12-30
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Glimmer alone,2,20,19,148,added 2026-12-30
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)",Qwen4 alone,4,20,15,309,added 2026-12-30
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)","Pair (Qwen4 leads, Glimmer answers too)",1,20,18,291,added 2026-12-30; first answer correct in 17 of 20
+"hard search (BrowseComp-Plus questions, own collection of 3300 pages)","Pair (Qwen4 leads, Glimmer answers too)",2,20,18,311,added 2026-12-30; first answer correct in 19 of 20
+FRAMES sample,"Team (two answers, Glimmer judges)",1,25,21,229,added 2026-12-30
+FRAMES sample,"Team (two answers, Glimmer judges)",2,25,21,206,added 2026-12-30
+"FRAMES, 14 questions","Pair (Qwen4 leads, Inkling answers too)",1,14,9,370,added 2026-12-30
+"FRAMES, 14 questions","Pair (Qwen4 leads, Inkling answers too)",2,14,10,400,added 2026-12-30
+"FRAMES, 14 questions","Pair (Qwen4 leads, Glimmer answers too)",1,14,11,226,added 2026-12-30
+"FRAMES, 14 questions","Pair (Qwen4 leads, Glimmer answers too)",2,14,11,228,added 2026-12-30
