@@ -1,6 +1,6 @@
 # Heterogeneous agent team vs single local model: accuracy and latency on 67 tasks
 
-*December 2026. Rewritten on 28 December 2026: new title, structure and intervals. Measurements and corrections are unchanged. Updated on 30 December 2026: [Muse Glimmer in place of Inkling](#update-30-december-2026-muse-glimmer-in-place-of-inkling).*
+*December 2026. Rewritten on 28 December 2026: new title, structure and intervals. Measurements and corrections are unchanged. Updated on 30 December 2026: [Muse Glimmer in place of Inkling](#update-30-december-2026-muse-glimmer-in-place-of-inkling). [Conclusion](#conclusion-1-january-2027-one-model-per-question-a-team-for-parallel-work) added on 1 January 2027.*
 
 **Question:** does a team of different models beat one model that already has a tuned harness?
 
@@ -9,6 +9,7 @@
 - **No measurable accuracy gain.** The team scored equal or slightly higher on every test set. The intervals overlap on all of them.
 - **1.4 to 1.8 times the latency** on the three larger test sets, and 1.3 to 4.6 times on four long list tasks.
 - **The largest single gain came from the harness.** On a task with 24 log files, one repaired tool took Qwen4 from 0 to 24 correct, with the same weights.
+- **For independent tasks the team multiplies throughput.** Three models writing at once gave about 2.9 times the output of one. See the [conclusion](#conclusion-1-january-2027-one-model-per-question-a-team-for-parallel-work).
 - **Open:** long, multi-stage work that splits by strength. That is where I expect a team to pay off. It is not tested yet.
 
 ## Setup
@@ -136,6 +137,8 @@ This limits what a team can add: the better the strongest member is, the fewer e
 
 ## Hypothesis: where a team should win
 
+*Written before the [conclusion](#conclusion-1-january-2027-one-model-per-question-a-team-for-parallel-work) below, which covers independent tasks. Long work with several stages is still open.*
+
 Long work with several different stages. On the list tasks, splitting was still slower than one model. Three things could change that on longer jobs:
 
 - **Splitting by strength:** one model researches the web, one searches files and databases, one writes the plan. The time saved has to cover the checking.
@@ -143,6 +146,32 @@ Long work with several different stages. On the list tasks, splitting was still 
 - **A different model family:** on ten questions that both strong models had failed, Inkling got three right.
 
 The roles come from how each model behaves without a harness. That step is measured in [No-harness behaviour of four local LLMs](04-no-harness-behaviour-local-llm-team-seats.md). It found that Qwen4, my usual lead, breaks promises it could keep, so its role is under test too.
+
+## Conclusion, 1 January 2027: one model per question, a team for parallel work
+
+A team can mean two different things: several models on the same question, or several models on different tasks. My tests above cover mostly the first. My daily use is mostly the second, and the answer is not the same.
+
+| Work | What I use | Why |
+|---|---|---|
+| One question | one model with a good harness | faster, uses less hardware, and no measurable loss in accuracy |
+| A result where a mistake is costly | one model, plus a different model as checker | extra insurance, paid for in time |
+| Several independent tasks | the team, one task per model | the work runs at the same time |
+
+**One question: one model.** On the three larger test sets the team took 1.4 to 1.8 times as long, without a measurable gain in accuracy. The strongest member sets the limit: Glimmer alone got 39 of 40 on hard search, which left a partner almost nothing to correct. Improving the harness did more than adding a model. One repaired tool took Qwen4 from 0 to 24 of 24.
+
+**Costly mistakes: add a checker.** A second model is insurance, not a guarantee.
+
+- **It should be a different model.** On my 150 FRAMES questions, two runs of the same model shared more of their mistakes than two different models did on average. A different maker alone was not enough: Qwen4 and Flash-Next, both from the Qwen family, overlapped about as much as Glimmer and Flash-Next. All six runs missed the same 11 questions. I calculated this after seeing the results, from the [published scores](https://github.com/AlexanderSchoenknecht/local-llm-seat-checks/tree/main/data), and the gaps between the pairs of different models can be chance.
+- **The choice of judge matters.** Between a right and a wrong answer, Flash-Next picked the right one in 57 of 70 cases, Glimmer in 45 and Qwen4 in 44.
+- **Proof is better than a second opinion.** A test that runs, a source that can be opened or a measured dimension settles more than another model agreeing.
+
+**Independent tasks: use the team.** While one model works, the next one is already on something else. This needs no benchmark, only models that don't slow each other down. On separate graphics cards they barely do: with [three writing at once](https://github.com/AlexanderSchoenknecht/x99-multi-gpu-build#what-i-learned), each kept 95 to 97 % of its speed, about 2.9 times the output of one model at a time. Three copies of one model would gain the same. Different models add a choice: each task goes to the one that suits it, and no model has to check its own work.
+
+**Long jobs with several steps are in between.** Splitting the work by strength saves time, and checking and merging the parts costs some of it again. On my four list tasks the split team was still slower than one model. I expect it to pay off where the checks are part of the job anyway, as in quality control. I have not scored such jobs yet.
+
+**How I work with it.** I talk to four local agents, each with its own voice, and they share one workspace that shows who is working on what and what is waiting for me. I hand out a task, move on to the next topic and come back when a result is ready, without touching the keyboard. This part is my experience, not a measurement. With several agents working at once, my own attention becomes the limit, so the shared workspace matters as much as the models.
+
+The team did not make my answers measurably better. It lets me get more done at the same time.
 
 ## Validity
 

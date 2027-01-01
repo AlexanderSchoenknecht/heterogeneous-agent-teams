@@ -9,6 +9,7 @@ I run mixed teams of local LLMs on two PCs at home. I measure how each model beh
 - **Behaviour differs sharply between models.** Without a harness, Qwen4 broke 16 of 86 promises it could have kept. Three other models together broke 4 of 275. At high effort Qwen4 broke 9 of 93; against 9 of 46 in the same games at low effort, that is no clear change.
 - **The harness can matter more than the model.** On one task, a repaired tool took the same model from 0 to 24 of 24.
 - **A team has not measurably beaten one well-equipped model yet.** On 20 hard search questions, Qwen4 + Glimmer got 18 and 18, Glimmer alone 20 and 19, in less than half the time.
+- **For independent tasks the team multiplies throughput.** Three models writing at once gave about 2.9 times the output of one. [Conclusion](posts/01-agent-team-vs-single-local-model.md#conclusion-1-january-2027-one-model-per-question-a-team-for-parallel-work): one model per question, a team for parallel work.
 
 ## Posts
 
@@ -23,7 +24,7 @@ I run mixed teams of local LLMs on two PCs at home. I measure how each model beh
 
 ### 3. Team against single model
 
-- [Heterogeneous agent team vs single local model: accuracy and latency on 67 tasks](posts/01-agent-team-vs-single-local-model.md) (December 2026, updated 30 December with Muse Glimmer)
+- [Heterogeneous agent team vs single local model: accuracy and latency on 67 tasks](posts/01-agent-team-vs-single-local-model.md) (December 2026, updated 30 December with Muse Glimmer, conclusion added 1 January 2027)
 
 ## Applied work
 
