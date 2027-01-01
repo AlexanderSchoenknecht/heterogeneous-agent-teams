@@ -25,6 +25,10 @@ I run mixed teams of local LLMs on two PCs at home. I measure how each model beh
 
 - [Heterogeneous agent team vs single local model: accuracy and latency on 67 tasks](posts/01-agent-team-vs-single-local-model.md) (December 2026, updated 30 December with Muse Glimmer)
 
+## Applied work
+
+[Designing a robot gripper with an AI agent](https://github.com/AlexanderSchoenknecht/fusion-cad-cam-agent-harness/tree/main/scara-robot-gripper) (1 January 2027): a CAD job in Autodesk Fusion with one agent (Claude) and me as the engineer. Who decided what, what the agent measured, and the eight mistakes it made, six of them caught by me.
+
 ## Hardware
 
 [48 GB of VRAM on an old X99 board](https://github.com/AlexanderSchoenknecht/x99-multi-gpu-build): the four-card machine that runs two of the three main seats, with costs and speeds per model.
